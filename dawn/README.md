@@ -14,7 +14,7 @@ Open the [GitHub Pages edition](https://fslb10.github.io/HTML-web-apps/dawn/) or
 | `data/` | Lesson text, audio cue timings, and activities |
 | `assets/images/` | WebP chapter illustrations and poster |
 | `assets/video/` | H.264 opening film and background loop, plus WebVTT captions |
-| `assets/audio/` | Four synthetic narration tracks |
+| `assets/audio/` | Four neural narration tracks |
 | `assets/animations/` | Animated GIF in the media viewer |
 | `assets/models/` | JSON geometry parameters for the excavated tomb, olive grove, and lantern locations |
 | `assets/fonts/`, `vendor/` | Local fonts, Three.js, and their licenses |
@@ -23,7 +23,7 @@ The opening film starts on demand. The 3D module and scene only load on entering
 
 ## Credits
 
-The lesson references John 13:1–15 and Luke 23:33–56 and 24:1–8. The passage in the Scripture activity is an original paraphrase. The illustrations were generated with the built-in image generation tool and edited into cinematic motion plates. The voice is Microsoft Zira Desktop. The ambient soundscape and film score were synthesized for this project. The Three.js and font licenses are included alongside those files.
+The lesson references John 13:1–15 and Luke 23:33–56 and 24:1–8. The passage in the Scripture activity is an original paraphrase. The illustrations were generated with the built-in image generation tool and edited into cinematic motion plates. The narration was generated with the Heart voice in [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M). The ambient soundscape and film score were synthesized for this project. The Three.js and font licenses are included alongside those files.
 
 ### Illustration prompts
 

@@ -197,8 +197,8 @@
 
   <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title">
     <div class="dialog-head"><h2 id="film-title">From Darkness to Dawn <small>Opening film</small></h2><button type="button" class="close" data-close aria-label="Close film">×</button></div>
-    <video id="film" controls playsinline preload="none" poster="assets/images/hero.webp" data-src="assets/video/opening-film.mp4">
-      <track src="assets/video/opening-film.vtt" kind="captions" default srclang="en" label="English">
+    <video id="film" controls playsinline preload="none" poster="assets/images/hero.webp" data-src="assets/video/opening-film.mp4?voice=neural">
+      <track src="assets/video/opening-film.vtt?voice=neural" kind="captions" default srclang="en" label="English">
     </video>
     <details><summary>Opening film transcript</summary><p>In an upper room, Jesus gives his friends a way to remember him. At Golgotha, the one who loved them to the end gives his life. Through the quiet of the Sabbath, the tomb stays closed. Then, at first light, the women find the stone rolled away. The story of Holy Week passes through death into risen life.</p></details>
   </dialog>
@@ -207,16 +207,16 @@
     <div class="dialog-head"><h2 id="credits-title">Media &amp; source files</h2><button type="button" class="close" data-close aria-label="Close media credits">×</button></div>
     <div class="credits-body">
       <img data-src="assets/animations/first-light.gif" data-poster="assets/images/hero.webp" alt="Sunlight over the Easter garden" width="400" height="225" id="gif-preview">
-      <p>The film uses generated Holy Week illustrations, an original sound bed, and synthetic narration. The garden geometry, interactive illustrations, and activities run in your browser.</p>
+      <p>The film uses generated Holy Week illustrations, an original sound bed, and Kokoro neural narration. The garden geometry, interactive illustrations, and activities run in your browser.</p>
       <ul class="file-list">
-        <li><a href="assets/video/opening-film.mp4">Opening film <small>MP4</small></a></li>
-        <li><a href="assets/audio/easter.mp3">Easter narration <small>MP3</small></a></li>
+        <li><a href="assets/video/opening-film.mp4?voice=neural">Opening film <small>MP4</small></a></li>
+        <li><a href="assets/audio/easter.mp3?voice=neural">Easter narration <small>MP3</small></a></li>
         <li><a href="assets/animations/first-light.gif">First light loop <small>GIF</small></a></li>
         <li><a href="assets/models/garden.json">3D garden model <small>JSON</small></a></li>
         <li><a href="https://github.com/fslb10/HTML-web-apps/tree/main/dawn">Application source and credits <small>GITHUB ↗</small></a></li>
       </ul>
     </div>
   </dialog>
-  <script type="module" src="scripts/app.js"></script>
+  <script type="module" src="scripts/app.js?voice=neural"></script>
 </body>
 </html>

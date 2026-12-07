@@ -1,5 +1,5 @@
 import { chapters, concepts, decisions, gardenDays, lenses, questions } from '../data/lesson.js';
-import { narrationCues } from '../data/narration-cues.js';
+import { narrationCues } from '../data/narration-cues.js?voice=neural';
 import { celebrate, createSound, makeAtmosphere, makeScenario } from './effects.js';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -156,7 +156,7 @@ function syncNarration() {
 }
 
 function loadNarration() {
-  const source = mediaPath('audio', chapters[chapterIndex].audio + '.mp3');
+  const source = mediaPath('audio', chapters[chapterIndex].audio + '.mp3') + '?voice=neural';
   if (audio.src !== source) audio.src = source;
 }
 
