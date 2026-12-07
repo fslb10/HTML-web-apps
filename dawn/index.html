@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f0d">
+  <meta name="description" content="An immersive journey through Holy Week. A short film, a narrated story, an explorable Easter garden, and interactive Scripture.">
+  <title>From Darkness to Dawn | A Holy Week Experience</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip" href="#journey">Skip to the journey</a>
+  <header class="masthead" id="top">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span> DARKNESS <i>TO</i> DAWN</a>
+    <button class="sound" id="sound" type="button" aria-label="Ambient sound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="assets/images/hero.webp" aria-hidden="true" data-src="assets/video/garden-loop.mp4"></video>
+      <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+      <div class="hero-shade"></div>
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="kicker"><span></span> AN IMMERSIVE HOLY WEEK EXPERIENCE</p>
+          <h1 id="hero-title">From Darkness<br><em>to Dawn</em></h1>
+          <p>Enter the story of the Paschal Mystery, from the last meal in Jerusalem to the first light at the empty tomb.</p>
+          <div class="actions">
+            <a class="button primary" href="#journey">Begin the journey <span aria-hidden="true">↓</span></a>
+            <button class="button ghost" id="open-film" type="button"><span class="play-glyph" aria-hidden="true">▶</span> Watch the opening film</button>
+          </div>
+        </div>
+        <div class="hero-note"><span></span> THE GARDEN <i>·</i> FIRST LIGHT</div>
+      </div>
+      <button class="motion-control" id="hero-motion" type="button" aria-label="Pause background motion" hidden><span aria-hidden="true">Ⅱ</span></button>
+    </section>
+    <nav class="route" aria-label="Experience map">
+      <div class="wrap route-inner">
+        <a href="#journey"><small>01</small><span>The journey</span></a>
+        <a href="#garden"><small>02</small><span>The 3D garden</span></a>
+        <a href="#scripture"><small>03</small><span>Scripture</span></a>
+        <a href="#reflection"><small>04</small><span>Take action</span></a>
+      </div>
+    </nav>
+
+    <section class="chapter-section wrap" id="journey" aria-labelledby="journey-title">
+      <div class="section-lead reveal">
+        <div><p class="kicker"><span></span> 01 / THE JOURNEY</p><h2 id="journey-title">Four days.<br><em>One mystery.</em></h2></div>
+        <p>Follow the story from the Upper Room to the garden. Choose a chapter and listen to its narration, or follow along with the transcript.</p>
+      </div>
+      <div class="chapter-tabs" id="chapter-tabs" role="group" aria-label="Holy Week chapters">
+        <button type="button" data-chapter="0" aria-pressed="true"><small>01</small><span>Holy Thursday</span></button>
+        <button type="button" data-chapter="1" aria-pressed="false"><small>02</small><span>Good Friday</span></button>
+        <button type="button" data-chapter="2" aria-pressed="false"><small>03</small><span>Holy Saturday</span></button>
+        <button type="button" data-chapter="3" aria-pressed="false"><small>04</small><span>Easter Sunday</span></button>
+      </div>
+      <article class="chapter" id="chapter">
+        <div class="chapter-plates" id="chapter-plates" aria-hidden="true"><img src="assets/images/upper-room.webp" alt="" width="768" height="512" loading="lazy"><img alt="" width="768" height="512"></div>
+        <div class="chapter-gradient"></div>
+        <div class="chapter-caption"><span id="chapter-place">JERUSALEM · UPPER ROOM</span><span id="chapter-ref">John 13:1–15</span></div>
+        <div class="chapter-copy" id="chapter-copy">
+          <h3 id="chapter-title">A table set for love</h3>
+          <p id="chapter-summary">On the night before his death, Jesus kneels to wash his disciples’ feet. At the table, he shows them what it means to serve.</p>
+          <button class="button primary narration-button" id="narration-button" type="button" aria-controls="narration-player"><span aria-hidden="true">▶</span> <span id="narration-label">Play narration</span></button>
+        </div>
+      </article>
+      <div class="narration-panel" id="narration-player">
+        <label for="narration-seek" class="sr-only">Narration position</label>
+        <input id="narration-seek" type="range" min="0" max="1000" value="0" disabled>
+        <span id="narration-time">0:00</span>
+        <audio id="narration" preload="none"></audio>
+      </div>
+      <details class="transcript" id="transcript"><summary>Read the narration transcript</summary><div id="transcript-lines"></div></details>
+      <noscript><p class="noscript">Turn on JavaScript to change chapters, play narration, and explore the interactive activities.</p></noscript>
+    </section>
+
+    <section id="garden" class="garden-section" aria-labelledby="garden-title">
+      <div class="wrap">
+        <div class="section-lead reveal">
+          <div><p class="kicker"><span></span> 02 / THE GARDEN</p><h2 id="garden-title">At the <em>tomb.</em></h2></div>
+          <p>Step into a real-time 3D reconstruction. Look around, move closer, and see the garden change as the story moves toward dawn.</p>
+        </div>
+        <div class="viewer" id="viewer">
+          <div class="viewer-stage" id="viewer-stage" tabindex="-1" aria-label="3D Easter garden"></div>
+          <div class="viewer-hud"><span><b></b> <span id="viewer-status">INTERACTIVE 3D</span></span><span id="viewer-day">EASTER SUNDAY</span></div>
+          <div class="viewer-start" id="viewer-start">
+            <button type="button" class="button primary" id="load-garden">Enter the 3D garden <span aria-hidden="true">↗</span></button>
+            <p id="garden-message">Drag to look around. Use the controls to move and zoom.</p>
+          </div>
+          <div class="viewer-controls" id="viewer-controls" hidden>
+            <p class="viewer-hint">Drag or use arrow keys to look around</p>
+            <div class="camera-controls" role="group" aria-label="Garden camera">
+              <button type="button" data-camera="closer" aria-label="Move closer">＋</button>
+              <button type="button" data-camera="farther" aria-label="Move farther away">−</button>
+              <button type="button" data-camera="reset" aria-label="Reset camera">↺</button>
+            </div>
+          </div>
+        </div>
+        <div class="viewer-days" role="group" aria-label="Set the garden time">
+          <button type="button" data-day="friday" aria-pressed="false"><span>Good Friday</span><small>Dusk</small></button>
+          <button type="button" data-day="saturday" aria-pressed="false"><span>Holy Saturday</span><small>Night</small></button>
+          <button type="button" data-day="sunday" aria-pressed="true"><span>Easter Sunday</span><small>Dawn</small></button>
+        </div>
+        <p class="viewer-description" id="viewer-description" aria-live="polite">At dawn, the stone is rolled away. The women who came to the tomb are the first to hear the news.</p>
+        <div class="garden-game" id="garden-game" hidden>
+          <button type="button" class="button ghost" id="hunt-button">Find three lights</button>
+          <p id="hunt-status" aria-live="polite">Explore the garden to find three hidden lights.</p>
+          <div id="hunt-clues" class="hunt-clues" role="group" aria-label="Garden light locations" hidden>
+            <button type="button" data-clue="0" data-name="Olive tree">Olive tree</button>
+            <button type="button" data-clue="1" data-name="Tomb entrance">Tomb entrance</button>
+            <button type="button" data-clue="2" data-name="Garden path">Garden path</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scripture" class="wrap scripture-section" aria-labelledby="scripture-title">
+      <div class="section-lead reveal">
+        <div><p class="kicker"><span></span> 03 / SCRIPTURE</p><h2 id="scripture-title">Read the story<br><em>in layers.</em></h2></div>
+        <p>Explore Luke’s account of Easter morning through the four senses of Scripture. Each way of reading brings a different detail into focus.</p>
+      </div>
+      <div class="scripture-grid">
+        <div class="passage">
+          <p class="kicker">LUKE 24:1–8 <i>·</i> PARAPHRASE</p>
+          <blockquote>At <mark data-word="time">early dawn</mark>, the women went to the tomb. They found the <mark data-word="stone">stone rolled away</mark>. Two messengers asked why they sought <mark data-word="life">the living among the dead</mark>. Jesus had risen. Then they <mark data-word="memory">remembered his words</mark>.</blockquote>
+        </div>
+        <div class="lenses">
+          <div class="lens-tabs" role="group" aria-label="Four senses of Scripture">
+            <button type="button" data-lens="literal" aria-pressed="true">Literal</button>
+            <button type="button" data-lens="allegorical" aria-pressed="false">Allegorical</button>
+            <button type="button" data-lens="moral" aria-pressed="false">Moral</button>
+            <button type="button" data-lens="anagogical" aria-pressed="false">Anagogical</button>
+          </div>
+          <div id="lens-content" aria-live="polite"><h3 id="lens-title">What happens in the passage?</h3><p id="lens-detail">The women arrive at dawn and find the stone rolled away. Luke sets the Resurrection announcement in a place and at a time the witnesses can describe.</p></div>
+        </div>
+      </div>
+      <div class="concept reveal">
+        <div><p class="kicker"><span></span> THE PASCHAL MYSTERY</p><h3>Through death <em>to life.</em></h3><p id="concept-text" aria-live="polite">On Good Friday, Jesus gives himself in love, even in death.</p></div>
+        <div class="concept-figure">
+          <svg viewBox="0 0 520 90" preserveAspectRatio="none" aria-hidden="true">
+            <path class="concept-track" d="M26 44 Q142 44 260 68 Q390 74 494 16"/>
+            <path class="concept-fill" id="concept-fill" pathLength="100" d="M26 44 Q142 44 260 68 Q390 74 494 16"/>
+          </svg>
+          <div class="concept-buttons" role="group" aria-label="Stages of the Paschal Mystery">
+            <button type="button" data-concept="0" aria-pressed="true">Death</button>
+            <button type="button" data-concept="1" aria-pressed="false">Burial</button>
+            <button type="button" data-concept="2" aria-pressed="false">Resurrection</button>
+            <button type="button" data-concept="3" aria-pressed="false">New life</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reflection" class="reflection-section" aria-labelledby="reflection-title">
+      <div class="wrap">
+        <div class="section-lead reveal">
+          <div><p class="kicker"><span></span> 04 / TAKE ACTION</p><h2 id="reflection-title">Carry the <em>light.</em></h2></div>
+          <p>Try a decision, see its consequences, and put what you learned about the Paschal Mystery into words.</p>
+        </div>
+        <div class="activity-grid">
+          <article class="activity scenario" aria-labelledby="scenario-title">
+            <div class="activity-art">
+              <canvas id="scenario-canvas" width="640" height="300" role="img" aria-label="Animated illustration of two students in a school hallway"></canvas>
+              <div class="art-label"><span></span> THE HALLWAY</div>
+            </div>
+            <div class="activity-body">
+              <p class="kicker">BRANCHING DECISION</p>
+              <h3 id="scenario-title">Someone has to start.</h3>
+              <p id="scenario-prompt">A hurtful photo of Sam is circulating in your class chat. You see Sam alone in the hallway. What do you do?</p>
+              <div class="choice-list" id="choices" role="group" aria-label="Choose your response"></div>
+              <p class="feedback" id="scenario-feedback" aria-live="polite" hidden></p>
+              <button class="text-button" type="button" id="scenario-reset" hidden>Replay the scene ↺</button>
+            </div>
+          </article>
+          <article class="activity quiz" aria-labelledby="quiz-title">
+            <div class="activity-body">
+              <div class="quiz-top"><p class="kicker">KNOWLEDGE CHECK</p><span id="quiz-count">1 / 3</span></div>
+              <progress id="quiz-progress" value="0" max="3" aria-label="Questions answered"></progress>
+              <h3 id="quiz-title">What did you discover?</h3>
+              <p id="quiz-question" aria-live="polite"></p>
+              <div class="choice-list" id="quiz-options" role="group" aria-label="Answer options"></div>
+              <p class="feedback" id="quiz-feedback" aria-live="polite" hidden></p>
+              <button class="button primary" type="button" id="quiz-next" hidden>Next question <span aria-hidden="true">→</span></button>
+              <canvas id="quiz-burst" class="quiz-burst" aria-hidden="true"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer wrap">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span> DARKNESS <i>TO</i> DAWN</a>
+      <div><button class="text-button" id="open-credits" type="button">Media &amp; source files</button><a href="../">Experiment Lab ↗</a></div>
+    </footer>
+  </main>
+
+  <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title">
+    <div class="dialog-head"><h2 id="film-title">From Darkness to Dawn <small>Opening film</small></h2><button type="button" class="close" data-close aria-label="Close film">×</button></div>
+    <video id="film" controls playsinline preload="none" poster="assets/images/hero.webp" data-src="assets/video/opening-film.mp4">
+      <track src="assets/video/opening-film.vtt" kind="captions" default srclang="en" label="English">
+    </video>
+    <details><summary>Opening film transcript</summary><p>In an upper room, Jesus gives his friends a way to remember him. At Golgotha, the one who loved them to the end gives his life. Through the quiet of the Sabbath, the tomb stays closed. Then, at first light, the women find the stone rolled away. The story of Holy Week passes through death into risen life.</p></details>
+  </dialog>
+
+  <dialog class="credits-dialog" id="credits-dialog" aria-labelledby="credits-title">
+    <div class="dialog-head"><h2 id="credits-title">Media &amp; source files</h2><button type="button" class="close" data-close aria-label="Close media credits">×</button></div>
+    <div class="credits-body">
+      <img data-src="assets/animations/first-light.gif" data-poster="assets/images/hero.webp" alt="Sunlight over the Easter garden" width="400" height="225" id="gif-preview">
+      <p>The film uses generated Holy Week illustrations, an original sound bed, and synthetic narration. The garden geometry, interactive illustrations, and activities run in your browser.</p>
+      <ul class="file-list">
+        <li><a href="assets/video/opening-film.mp4">Opening film <small>MP4</small></a></li>
+        <li><a href="assets/audio/easter.mp3">Easter narration <small>MP3</small></a></li>
+        <li><a href="assets/animations/first-light.gif">First light loop <small>GIF</small></a></li>
+        <li><a href="assets/models/garden.json">3D garden model <small>JSON</small></a></li>
+        <li><a href="https://github.com/fslb10/HTML-web-apps/tree/main/dawn">Application source and credits <small>GITHUB ↗</small></a></li>
+      </ul>
+    </div>
+  </dialog>
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
