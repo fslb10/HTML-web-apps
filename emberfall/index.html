@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>if(location.pathname.endsWith('/emberfall'))history.replaceState(null,'',location.pathname+'/'+location.search+location.hash)</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#100b22"><meta name="mobile-web-app-capable" content="yes">
+<title>Emberfall | Arcade</title>
+<link rel="preload" href="ember.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path d="M16 9l6 6m0-6l-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 2v20h4v-2h4v-3h4v-3h4v-4h-4V7h-4V4H9V2z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="controls" viewBox="0 0 26 24"><path d="M6 5h14v2h2v4h2v9h-4l-4-4h-6l-4 4H2v-9h2V7h2zM8 8v6m-3-3h6m5 1h2m1-3h2"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M5 2h14v2h4v7h-2v2h-4v2h-3v4h4v3H6v-3h4v-4H7v-2H3v-2H1V4h4zm0 4H3v4h2v1h2V9H5zm14 0v3h-2v2h2v-1h2V6z" fill="currentColor" fill-rule="evenodd" stroke="none"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="5" d="M7 4v16M17 4v16"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M15 1L4 14h7l-2 9 11-14h-7z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="jumpIcon" viewBox="0 0 24 24"><path d="M3 13l9-9 9 9m-16 6 7-7 7 7" stroke-width="3.5"/></symbol>
+<symbol id="dashIcon" viewBox="0 0 24 24"><path d="M4 4l7 8-7 8M13 4l7 8-7 8" stroke-width="3.5"/></symbol>
+</defs></svg>
+<main id="app" data-mode="home">
+<div id="world"><canvas id="mini" width="260" height="118"></canvas><canvas id="game" width="480" height="270" aria-label="Emberfall game"></canvas></div>
+<div id="home">
+<canvas id="sparks"></canvas>
+<section id="menu">
+<h1 aria-label="Emberfall"><canvas width="260" height="118" id="logo"></canvas></h1>
+<button id="start" class="main"><svg><use href="#play"/></svg>Start Game</button>
+<button id="how"><svg><use href="#controls"/></svg>How to Play</button>
+</section>
+<div id="best"><svg><use href="#cup"/></svg>High Score <b id="high">000000</b></div>
+</div>
+<div id="pad">
+<button id="auto" aria-label="Toggle automatic fire">AUTO OFF</button><div id="stick"><i></i></div>
+<button id="dash" aria-label="Dash"><svg><use href="#dashIcon"/></svg></button>
+<button id="jump" aria-label="Jump"><svg><use href="#jumpIcon"/></svg></button>
+<button id="fire" aria-label="Fire"><svg><use href="#bolt"/></svg></button>
+</div>
+<div id="overlay" hidden><section id="card" role="dialog" aria-modal="true" aria-labelledby="heading"><small id="kicker"></small><h2 id="heading"></h2><div id="info"></div><div id="actions"></div></section></div>
+<nav><button id="sound" aria-label="Mute"><svg><use href="#volume"/></svg></button><button id="expandBtn" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button><button id="pause" aria-label="Pause"><svg><use href="#pauseIcon"/></svg></button></nav>
+</main>
+<script src="title.js"></script><script src="game.js"></script>
+</body></html>
